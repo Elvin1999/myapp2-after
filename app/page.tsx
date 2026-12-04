@@ -1,9 +1,39 @@
 import LikeButton from "@/components/LikeButton";
+import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
 import Link from "next/link";
 
 export default function HomePage() {
   return (
     <section className="py-20 text-center">
+      <Button variant="primary">Buy Now</Button>
+      <Button variant="secondary">Cancel</Button>
+      <Button variant="danger" size="lg">
+        Delete
+      </Button>
+      <Button variant="outline" size="sm">
+        View Details
+      </Button>
+      <Button disabled variant="primary">
+        Unavailable
+      </Button>
+
+      <Badge>
+        New Product
+      </Badge>
+
+      <Badge variant="success">
+        In Stock
+      </Badge>
+
+      <Badge variant="danger">
+        Out of Stock
+      </Badge>
+
+      <Badge variant="warning">
+        Limited Stock
+      </Badge>
+
       <span className="rounded-full bg-blue-500/20 px-4 py-2 text-blue-400">
         Next.js Full-stack Application
       </span>
