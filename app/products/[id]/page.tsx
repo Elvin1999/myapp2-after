@@ -1,59 +1,78 @@
-import BackButton from "@/components/BackButton";
-import LikeButton from "@/components/LikeButton";
-import { getProductById } from "@/lib/products";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-interface PageProps {
-  params: Promise<{
-    id: string;
-  }>;
+import { getProductById } from "@/lib/api/products";
+// import ProductReviews from "@/components/ProductReviews";
+import LikeButton from "@/components/LikeButton";
+
+interface Props {
+    params: Promise<{
+        id: string;
+    }>;
 }
 
-export default async function ProductDetailPage({ params }: PageProps) {
-  const { id } = await params;
+export default async function ProductDetailPage({
+    params,
+}: Props) {
+    const { id } = await params;
 
-  const product = getProductById(id);
+    const product = await getProductById(id);
 
-  if (!product) {
-    notFound();
-  }
+    if (!product) {
+        notFound();
+    }
 
-  return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4">
-        <BackButton />
+    return (
+        <section className="space-y-8">
 
-        <Link href="/products" className="text-blue-400">
-          All Products
-        </Link>
-      </div>
+            <Link href="/products" className="text-blue-400">
+                ← Back to Products
+            </Link>
 
-      <div className="flex flex-wrap gap-2 text-slate-400">
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <Link href="/products">Products</Link>
-        <span>/</span>
-        <span>{product.name}</span>
-      </div>
+            <div className="grid gap-8 lg:grid-cols-2">
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <div className="flex min-h-64 items-center justify-center rounded-2xl bg-slate-800 text-9xl">
-          {product.icon}
-        </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={product.thumbnail}
+                    alt={product.title}
+                    width={600}
+                    height={450}
+                    className="w-full rounded-2xl bg-white
+                               object-contain"
+                />
 
-        <div>
-          <p className="text-blue-400">{product.category}</p>
+                <div>
+                    <p className="text-blue-400">
+                        {product.category}
+                    </p>
 
-          <h1 className="mt-3 text-4xl font-bold">{product.name}</h1>
+                    <h1 className="mt-3 text-4xl font-bold">
+                        {product.title}
+                    </h1>
 
-          <p className="mt-5 text-3xl font-bold">${product.price}</p>
+                    <p className="mt-4 text-yellow-400">
+                        ★ {product.rating} / 5
+                    </p>
 
-          <p className="my-6 text-slate-400">{product.description}</p>
+                    <p className="mt-5 text-3xl font-bold">
+                        ${product.price.toFixed(2)}
+                    </p>
 
-          <LikeButton />
-        </div>
-      </div>
-    </section>
-  );
+                    <p className="my-6 text-slate-400">
+                        {product.description}
+                    </p>
+
+                    <p className="mb-5">
+                        Stock: {product.stock}
+                    </p>
+
+                    <LikeButton />
+                </div>
+
+            </div>
+
+            {/* <ProductReviews key={product.id} /> */}
+
+        </section>
+    );
 }

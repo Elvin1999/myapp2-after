@@ -1,6 +1,6 @@
 export default function ProductsLoading() {
     return (
-        <div className="animate-pulse">
+        <div className="animate-pulse min-w-4xl">
 
             <div className="mb-8 h-10 w-48 rounded bg-slate-700" />
 

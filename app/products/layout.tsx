@@ -1,32 +1,53 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ReactNode } from "react";
+import { getCategories } from "@/lib/api/products";
 
-const categories = ["Laptop", "Smartphone", "Audio", "Accessories"];
+export default async function ProductsLayout({
+    children,
+}: {
+    children: ReactNode;
+}) {
+    const categories = await getCategories();
 
-export default function ProductsLayout({ children }: { children: ReactNode }) {
-  return (
-    <div className="grid gap-6 md:grid-cols-[220px_1fr] max-w-6xl w-screen">
-      <aside className="rounded-xl bg-slate-800 p-5">
-        <h2 className="mb-5 text-xl font-bold text-white">Categories</h2>
+    return (
+        <div className="grid gap-6 md:grid-cols-[220px_1fr]">
 
-        <div className="flex flex-col gap-4 text-white">
-          <Link href="/products">All Products</Link>
+            <aside className="rounded-xl bg-slate-800 p-5">
 
-          {categories.map((category) => (
-            <Link
-              key={category}
-              href={{
-                pathname: "/products", // /products?category=Laptop
-                query: { category },
-              }}
-            >
-              {category}
-            </Link>
-          ))}
+                <h2 className="mb-5 text-xl font-bold text-white">
+                    Categories
+                </h2>
+
+                <div className="flex flex-col gap-3">
+
+                    <Link
+                        href="/products"
+                        className="text-white"
+                    >
+                        All Products
+                    </Link>
+
+                    {categories.map(category => (
+                        <Link
+                            key={category}
+                            href={{
+                                pathname: "/products",
+                                query: { category },
+                            }}
+                            className="capitalize hover:text-blue-400 text-white"
+                        >
+                            {category.replaceAll("-", " ")}
+                        </Link>
+                    ))}
+
+                </div>
+
+            </aside>
+
+            <div className="min-w-0">
+                {children}
+            </div>
+
         </div>
-      </aside>
-
-      <section className="min-w-0">{children}</section>
-    </div>
-  );
+    );
 }
