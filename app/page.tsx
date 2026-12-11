@@ -3,7 +3,6 @@ import ApiProductCard from "@/components/ApiProductCard";
 
 export default async function HomePage() {
     const { products } = await getProducts(3);
-
     return (
         <section>
             <h1 className="mb-8 text-4xl font-bold">
