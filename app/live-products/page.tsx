@@ -39,7 +39,7 @@ aaaaa
   }
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-8 text-white">
       <div>
         <h1 className="text-4xl font-bold">Live Products</h1>
 
@@ -52,8 +52,30 @@ aaaaa
           onChange={(event) => {
             handleSearch(event.target.value);
           }}
-          placeholder=""
+          placeholder="Search products ..."
+          className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 p-4"
         />
+
+        <button
+          onClick={() => {
+            void mutate().catch(() => {
+              //Xeta SWR state-de gosterilir
+            });
+          }}
+          disabled={isValidating}
+          className="rounded-xl bg-blue-600 px-6 py-3
+          disabled:opacity-50"
+        >
+          {isValidating ? "Refreshing..." : "Refresh"}
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between">
+        <p className="text-slate-400">{data?.total ?? 0} products found</p>
+
+        {(searchPending || isValidating) && (
+          <span className="text-sm text-blue-400">Updating results...</span>
+        )}
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ export default function useProducts(search: string, page: number, limit = 12) {
 
   const params = new URLSearchParams({
     limit: String(limit),
-    page: String(page),
+    skip: String(skip),
   });
 
   search = search.trim();
