@@ -1,5 +1,7 @@
 "use client";
 
+import ApiProductCard from "@/components/ApiProductCard";
+import ProductSkeleton from "@/components/ProductSkeleton";
 import useDebounce from "@/hooks/useDebounce";
 import useProducts from "@/hooks/useProducts";
 import { useState } from "react";
@@ -39,7 +41,7 @@ aaaaa
   }
 
   return (
-    <section className="space-y-8 text-white">
+    <section className="space-y-8 text-white min-w-5xl">
       <div>
         <h1 className="text-4xl font-bold">Live Products</h1>
 
@@ -77,6 +79,73 @@ aaaaa
           <span className="text-sm text-blue-400">Updating results...</span>
         )}
       </div>
+      {error && (
+        <div className="rounded-xl border border-red-500 bg-red-500/10 p-5">
+          <p className="text-red-400">{error.message}</p>
+
+          <button
+            className="mt-3 rounded-lg bg-red-600 px-4 py-2"
+            onClick={() => {
+              void mutate().catch(() => {});
+            }}
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {isLoading && !data && !error ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: PAGE_SIZE }, (_, index) => (
+            <ProductSkeleton key={index} />
+          ))}
+        </div>
+      ) : data ? (
+        data.products.length == 0 ? (
+          <div className="rounded-xl bg-slate-800 p-12 text-center text-white">
+            <h2 className="text-2xl font-bold">No Products Found</h2>
+
+            <p className="mt-2 text-slate-400">Try another search term</p>
+          </div>
+        ) : (
+          <div
+            className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 
+            xl:grid-cols-4 ${isValidating ? "opacity-70" : ""}`}
+          >
+            {data.products.map((product) => (
+              <ApiProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )
+      ) : null}
+
+      {totalPages > 0 && (
+        <div className="flex flex-wrap items-center justify-center gap-4 ">
+          <button
+            className="rounded-lg bg-slate-700 px-5 py-3 disabled:opacity-40"
+            onClick={() => {
+              setPage((prev) => Math.max(1, prev - 1));
+            }}
+            disabled={page === 1 || isValidating || searchPending}
+          >
+            Previous
+          </button>
+
+          <span className="bg-slate-900">
+            Page {page} of {totalPages}
+          </span>
+
+          <button
+            className="rounded-lg bg-slate-700 px-5 py-3 disabled:opacity-40"
+            onClick={() => {
+              setPage((prev) => prev + 1);
+            }}
+            disabled={page >= totalPages || isValidating || searchPending}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </section>
   );
 }
